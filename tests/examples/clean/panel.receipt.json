@@ -1,0 +1,9 @@
+{
+  "producer": "离线合成器",
+  "origin": "tools/make_examples.py",
+  "retrieved": "2026-12-31",
+  "version": "S1",
+  "unit": "网点 × 波次，分钟、千米、等级",
+  "license": "MIT，纯模拟数据",
+  "sha256": "a45fa787e9e839943509003f622db43271e657db84bca58722153a5fe820dd03"
+}

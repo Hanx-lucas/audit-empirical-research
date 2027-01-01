@@ -1,0 +1,9 @@
+{
+  "producer": "离线合成器",
+  "origin": "tools/make_examples.py",
+  "retrieved": "2026-12-31",
+  "version": "S1",
+  "unit": "每个网点，金额为元，评分 0 至 100",
+  "license": "MIT，纯模拟数据",
+  "sha256": "4e81037c1a6f0ad44e3f3403a4130f70a94b2e0870711f46bcfd749bf07d7462"
+}

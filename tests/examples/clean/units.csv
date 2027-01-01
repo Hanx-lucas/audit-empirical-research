@@ -1,0 +1,5 @@
+id,area,route,packing,total,volume,price,score
+A,east,-40,140,100,1,10,40
+B,east,-40,140,100,1,10,60
+C,east,228,-128,100,3,30,NA
+D,west,228,-128,100,3,30,NA
