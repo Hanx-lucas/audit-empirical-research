@@ -1,0 +1,545 @@
+{
+  "schema": 1,
+  "title": "维修流程与返工率的组间差异 · 合成短稿核对",
+  "documents": [
+    {
+      "id": "f1",
+      "path": "返工率研究短稿（合成）.docx",
+      "role": "main",
+      "sha256": "9c99376246420512573aaf9e82d3c6f5f7cbc6139c3893a8e0d5a7b5b704021a",
+      "captions": [
+        "表1"
+      ]
+    }
+  ],
+  "datasets": [
+    {
+      "id": "f2",
+      "path": "维修批次（合成）.csv",
+      "sha256": "56f982e7af8c84c059d43f42363e0463ed7e11314390c59450d723823a31538e",
+      "key": [
+        "batch_id"
+      ],
+      "rows": 6,
+      "columns": {
+        "batch_id": {
+          "required": true
+        },
+        "team": {
+          "required": true,
+          "levels": [
+            "A",
+            "B"
+          ]
+        },
+        "processed": {
+          "numeric": true,
+          "required": true,
+          "min": 0,
+          "unit": "orders"
+        },
+        "reworked": {
+          "numeric": true,
+          "required": true,
+          "min": 0,
+          "unit": "orders"
+        },
+        "score": {
+          "numeric": true,
+          "min": 0,
+          "max": 100,
+          "unit": "points"
+        }
+      },
+      "checks": [
+        {
+          "id": "reworkedSubset",
+          "left": "reworked",
+          "op": "le",
+          "right": "processed"
+        }
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "id": "A",
+      "dataset": "f2",
+      "where": {
+        "team": "A"
+      }
+    },
+    {
+      "id": "ARated",
+      "dataset": "f2",
+      "where": {
+        "team": "A"
+      },
+      "complete": [
+        "score"
+      ],
+      "n": 2
+    },
+    {
+      "id": "B",
+      "dataset": "f2",
+      "where": {
+        "team": "B"
+      }
+    },
+    {
+      "id": "BRated",
+      "dataset": "f2",
+      "where": {
+        "team": "B"
+      },
+      "complete": [
+        "score"
+      ],
+      "n": 2
+    },
+    {
+      "id": "All",
+      "dataset": "f2",
+      "n": 6
+    },
+    {
+      "id": "AllRated",
+      "dataset": "f2",
+      "n": 4,
+      "complete": [
+        "score"
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "id": "ADone",
+      "sample": "A",
+      "op": "sum",
+      "field": "processed",
+      "unit": "orders"
+    },
+    {
+      "id": "ABack",
+      "sample": "A",
+      "op": "sum",
+      "field": "reworked",
+      "unit": "orders"
+    },
+    {
+      "id": "ARate",
+      "sample": "A",
+      "op": "ratio",
+      "field": "reworked",
+      "denom": "processed",
+      "scale": 100,
+      "unit": "percent"
+    },
+    {
+      "id": "AFraction",
+      "sample": "A",
+      "op": "ratio",
+      "field": "reworked",
+      "denom": "processed",
+      "scale": 1,
+      "unit": "fraction"
+    },
+    {
+      "id": "AN",
+      "sample": "A",
+      "op": "count",
+      "unit": "count"
+    },
+    {
+      "id": "AScored",
+      "sample": "ARated",
+      "op": "count",
+      "unit": "count"
+    },
+    {
+      "id": "AMean",
+      "sample": "ARated",
+      "op": "mean",
+      "field": "score",
+      "unit": "points"
+    },
+    {
+      "id": "BDone",
+      "sample": "B",
+      "op": "sum",
+      "field": "processed",
+      "unit": "orders"
+    },
+    {
+      "id": "BBack",
+      "sample": "B",
+      "op": "sum",
+      "field": "reworked",
+      "unit": "orders"
+    },
+    {
+      "id": "BRate",
+      "sample": "B",
+      "op": "ratio",
+      "field": "reworked",
+      "denom": "processed",
+      "scale": 100,
+      "unit": "percent"
+    },
+    {
+      "id": "BFraction",
+      "sample": "B",
+      "op": "ratio",
+      "field": "reworked",
+      "denom": "processed",
+      "scale": 1,
+      "unit": "fraction"
+    },
+    {
+      "id": "BN",
+      "sample": "B",
+      "op": "count",
+      "unit": "count"
+    },
+    {
+      "id": "BScored",
+      "sample": "BRated",
+      "op": "count",
+      "unit": "count"
+    },
+    {
+      "id": "BMean",
+      "sample": "BRated",
+      "op": "mean",
+      "field": "score",
+      "unit": "points"
+    },
+    {
+      "id": "AllDone",
+      "sample": "All",
+      "op": "sum",
+      "field": "processed",
+      "unit": "orders"
+    },
+    {
+      "id": "AllBack",
+      "sample": "All",
+      "op": "sum",
+      "field": "reworked",
+      "unit": "orders"
+    },
+    {
+      "id": "AllRate",
+      "sample": "All",
+      "op": "ratio",
+      "field": "reworked",
+      "denom": "processed",
+      "scale": 100,
+      "unit": "percent"
+    },
+    {
+      "id": "AllFraction",
+      "sample": "All",
+      "op": "ratio",
+      "field": "reworked",
+      "denom": "processed",
+      "scale": 1,
+      "unit": "fraction"
+    },
+    {
+      "id": "AllN",
+      "sample": "All",
+      "op": "count",
+      "unit": "count"
+    },
+    {
+      "id": "AllScored",
+      "sample": "AllRated",
+      "op": "count",
+      "unit": "count"
+    },
+    {
+      "id": "AllMean",
+      "sample": "AllRated",
+      "op": "mean",
+      "field": "score",
+      "unit": "points"
+    },
+    {
+      "id": "BminusA",
+      "op": "pp",
+      "args": [
+        "BFraction",
+        "AFraction"
+      ],
+      "unit": "pp"
+    },
+    {
+      "id": "BrelativeA",
+      "op": "pct_change",
+      "args": [
+        "BFraction",
+        "AFraction"
+      ],
+      "unit": "percent"
+    },
+    {
+      "id": "EqualBatchRate",
+      "op": "mean_ratio",
+      "sample": "All",
+      "field": "reworked",
+      "denom": "processed",
+      "scale": 100,
+      "unit": "percent"
+    },
+    {
+      "id": "EqualBatchFraction",
+      "op": "mean_ratio",
+      "sample": "All",
+      "field": "reworked",
+      "denom": "processed",
+      "scale": 1,
+      "unit": "fraction"
+    },
+    {
+      "id": "EqualMinusPooled",
+      "op": "pp",
+      "args": [
+        "EqualBatchFraction",
+        "AllFraction"
+      ],
+      "unit": "pp"
+    }
+  ],
+  "identities": [
+    {
+      "id": "DoneGroups",
+      "total": "AllDone",
+      "parts": [
+        "ADone",
+        "BDone"
+      ],
+      "digits": 0
+    },
+    {
+      "id": "BackGroups",
+      "total": "AllBack",
+      "parts": [
+        "ABack",
+        "BBack"
+      ],
+      "digits": 0
+    },
+    {
+      "id": "NGroups",
+      "total": "AllN",
+      "parts": [
+        "AN",
+        "BN"
+      ],
+      "digits": 0
+    },
+    {
+      "id": "ScoredGroups",
+      "total": "AllScored",
+      "parts": [
+        "AScored",
+        "BScored"
+      ],
+      "digits": 0
+    }
+  ],
+  "bindings": [
+    {
+      "id": "tableADone",
+      "doc": "f1",
+      "cell": "T1R2C2",
+      "metric": "ADone",
+      "digits": 0
+    },
+    {
+      "id": "tableABack",
+      "doc": "f1",
+      "cell": "T1R2C3",
+      "metric": "ABack",
+      "digits": 0
+    },
+    {
+      "id": "tableARate",
+      "doc": "f1",
+      "cell": "T1R2C4",
+      "metric": "ARate",
+      "digits": 2,
+      "suffix": "%"
+    },
+    {
+      "id": "tableAScored",
+      "doc": "f1",
+      "cell": "T1R2C5",
+      "metric": "AScored",
+      "digits": 0
+    },
+    {
+      "id": "tableAMean",
+      "doc": "f1",
+      "cell": "T1R2C6",
+      "metric": "AMean",
+      "digits": 0
+    },
+    {
+      "id": "tableBDone",
+      "doc": "f1",
+      "cell": "T1R3C2",
+      "metric": "BDone",
+      "digits": 0
+    },
+    {
+      "id": "tableBBack",
+      "doc": "f1",
+      "cell": "T1R3C3",
+      "metric": "BBack",
+      "digits": 0
+    },
+    {
+      "id": "tableBRate",
+      "doc": "f1",
+      "cell": "T1R3C4",
+      "metric": "BRate",
+      "digits": 2,
+      "suffix": "%"
+    },
+    {
+      "id": "tableBScored",
+      "doc": "f1",
+      "cell": "T1R3C5",
+      "metric": "BScored",
+      "digits": 0
+    },
+    {
+      "id": "tableBMean",
+      "doc": "f1",
+      "cell": "T1R3C6",
+      "metric": "BMean",
+      "digits": 0
+    },
+    {
+      "id": "tableAllDone",
+      "doc": "f1",
+      "cell": "T1R4C2",
+      "metric": "AllDone",
+      "digits": 0
+    },
+    {
+      "id": "tableAllBack",
+      "doc": "f1",
+      "cell": "T1R4C3",
+      "metric": "AllBack",
+      "digits": 0
+    },
+    {
+      "id": "tableAllRate",
+      "doc": "f1",
+      "cell": "T1R4C4",
+      "metric": "AllRate",
+      "digits": 2,
+      "suffix": "%"
+    },
+    {
+      "id": "tableAllScored",
+      "doc": "f1",
+      "cell": "T1R4C5",
+      "metric": "AllScored",
+      "digits": 0
+    },
+    {
+      "id": "tableAllMean",
+      "doc": "f1",
+      "cell": "T1R4C6",
+      "metric": "AllMean",
+      "digits": 0
+    },
+    {
+      "id": "bodyAllDone",
+      "doc": "f1",
+      "anchor": "本月共完成",
+      "metric": "AllDone",
+      "suffix": "单",
+      "digits": 0
+    },
+    {
+      "id": "bodyAllBack",
+      "doc": "f1",
+      "anchor": "单维修，其中",
+      "metric": "AllBack",
+      "suffix": "单",
+      "digits": 0
+    },
+    {
+      "id": "bodyAllRate",
+      "doc": "f1",
+      "anchor": "总返工率为",
+      "metric": "AllRate",
+      "suffix": "%",
+      "digits": 2
+    },
+    {
+      "id": "bodyBrelativeA",
+      "doc": "f1",
+      "anchor": "B 组返工率比 A 组高",
+      "metric": "BrelativeA",
+      "suffix": "%",
+      "digits": 0
+    },
+    {
+      "id": "bodyAllN",
+      "doc": "f1",
+      "anchor": "全月共有",
+      "metric": "AllN",
+      "suffix": "个批次",
+      "digits": 0
+    },
+    {
+      "id": "bodyAllScored",
+      "doc": "f1",
+      "anchor": "其中已评分的有",
+      "metric": "AllScored",
+      "suffix": "批",
+      "digits": 0
+    },
+    {
+      "id": "bodyAllMean",
+      "doc": "f1",
+      "anchor": "已评分均值为",
+      "metric": "AllMean",
+      "suffix": "分",
+      "digits": 0
+    }
+  ],
+  "bounds": [
+    {
+      "id": "allScores",
+      "sample": "All",
+      "field": "score",
+      "low": 0,
+      "high": 100
+    }
+  ],
+  "claims": [
+    {
+      "id": "effect",
+      "doc": "f1",
+      "kind": "causal",
+      "anchor": "改用 B 组流程会提高返工率",
+      "metric": "BminusA",
+      "design": "descriptive"
+    },
+    {
+      "id": "missing",
+      "doc": "f1",
+      "kind": "bias_down",
+      "anchor": "未获评分的批次必然使观察到的均值偏低",
+      "bound": "allScores"
+    }
+  ]
+}
