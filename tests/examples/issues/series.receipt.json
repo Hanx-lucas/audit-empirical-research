@@ -1,0 +1,9 @@
+{
+  "producer": "离线合成器",
+  "origin": "tools/make_examples.py",
+  "retrieved": "2026-12-31",
+  "version": "S1",
+  "unit": "合成历史片段，按年计件",
+  "license": "MIT，纯模拟数据",
+  "sha256": "d5e088d96406a56206ec6371cff848926b60da455216978936bc8850462407b5"
+}

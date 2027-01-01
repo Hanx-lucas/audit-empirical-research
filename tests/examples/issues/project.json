@@ -1,0 +1,683 @@
+{
+  "schema": 1,
+  "title": "末端配送研究 · 演练 B",
+  "documents": [
+    {
+      "id": "paper",
+      "path": "study.md",
+      "role": "main",
+      "sha256": "458a17ede2408f7aafcd790ecbfbdee2cbfe33d56674513d2791091f5333dde1",
+      "version": "演练版本 S1",
+      "captions": [
+        "表1",
+        "表2",
+        "表3",
+        "表4",
+        "表5",
+        "式1",
+        "图1",
+        "表6"
+      ]
+    },
+    {
+      "id": "word",
+      "path": "study.docx",
+      "role": "edition",
+      "sha256": "a30e1e31189c65e78c93e282fb83c29d8e06c572fdfd082778be235ffef0f404",
+      "compare": "paper",
+      "version": "演练版本 S1"
+    },
+    {
+      "id": "figure",
+      "path": "figure.svg",
+      "role": "figure",
+      "sha256": "2d89f8d49a34ee841bd6bc99da4e205bfa2b15cd7b9e9e8bcf8d798061cdc7d5"
+    },
+    {
+      "id": "archive",
+      "path": "archive.txt",
+      "role": "source",
+      "sha256": "d0faaa0e513e2c89614dcb37c605f7c34638667b18f8accff817dae2f7c3c7b8"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "export",
+      "path": "estimates.csv",
+      "sha256": "8fb7b86b608fcf9aa2d78e296072e68fdd28b680751472104196a82cb1659527"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "units",
+      "path": "units.csv",
+      "key": [
+        "id"
+      ],
+      "receipt": "units.receipt.json",
+      "rows": 4,
+      "missing": [
+        "NA"
+      ],
+      "checks": [
+        {
+          "id": "adding",
+          "left": "total",
+          "op": "sum",
+          "parts": [
+            "route",
+            "packing"
+          ],
+          "digits": 2
+        }
+      ],
+      "columns": {
+        "route": {
+          "unit": "yuan",
+          "numeric": true,
+          "required": true
+        },
+        "packing": {
+          "unit": "yuan",
+          "numeric": true,
+          "required": true
+        },
+        "total": {
+          "unit": "yuan",
+          "numeric": true,
+          "required": true
+        },
+        "price": {
+          "unit": "yuan",
+          "numeric": true,
+          "required": true
+        },
+        "volume": {
+          "unit": "count",
+          "numeric": true,
+          "required": true,
+          "min": 1
+        },
+        "score": {
+          "unit": "points",
+          "min": 0,
+          "max": 100
+        },
+        "area": {
+          "required": true,
+          "levels": [
+            "east",
+            "west"
+          ]
+        }
+      }
+    },
+    {
+      "id": "panel",
+      "path": "panel.csv",
+      "key": [
+        "site",
+        "wave"
+      ],
+      "receipt": "panel.receipt.json",
+      "rows": 90,
+      "columns": {
+        "km": {
+          "unit": "km",
+          "numeric": true,
+          "required": true
+        },
+        "grade": {
+          "unit": "grade",
+          "numeric": true,
+          "required": true,
+          "min": 1,
+          "max": 3
+        },
+        "minutes": {
+          "unit": "min",
+          "numeric": true,
+          "required": true
+        }
+      }
+    },
+    {
+      "id": "hist",
+      "path": "series.csv",
+      "key": [
+        "record"
+      ],
+      "receipt": "series.receipt.json",
+      "rows": 4,
+      "checks": [
+        {
+          "id": "subset",
+          "left": "timely",
+          "op": "le",
+          "right": "deliveries"
+        }
+      ],
+      "columns": {
+        "year": {
+          "unit": "year",
+          "numeric": true,
+          "required": true
+        },
+        "timely": {
+          "unit": "count",
+          "numeric": true,
+          "required": true,
+          "min": 0,
+          "max": 10
+        },
+        "deliveries": {
+          "unit": "count",
+          "numeric": true,
+          "required": true
+        }
+      }
+    }
+  ],
+  "samples": [
+    {
+      "id": "u",
+      "dataset": "units",
+      "n": 4
+    },
+    {
+      "id": "scored",
+      "dataset": "units",
+      "complete": [
+        "score"
+      ],
+      "n": 3
+    },
+    {
+      "id": "panel_all",
+      "dataset": "panel",
+      "complete": [
+        "minutes",
+        "km",
+        "grade",
+        "site",
+        "wave"
+      ],
+      "n": 90,
+      "fingerprint": "3b297beb815c6519306e66b0f2aec24e6ad10ae0f1be57a57ab5b6825576e7aa"
+    },
+    {
+      "id": "h24",
+      "dataset": "hist",
+      "where": {
+        "year": "2024"
+      },
+      "n": 1
+    },
+    {
+      "id": "h25",
+      "dataset": "hist",
+      "where": {
+        "year": "2025"
+      },
+      "n": 1
+    }
+  ],
+  "bounds": [
+    {
+      "id": "scoreRange",
+      "sample": "u",
+      "field": "score",
+      "low": 0,
+      "high": 100
+    }
+  ],
+  "breaks": [
+    {
+      "id": "change2016",
+      "dataset": "hist",
+      "field": "year",
+      "at": 2016,
+      "doc": "paper",
+      "anchor": "历史序列在",
+      "handling": "unaddressed"
+    },
+    {
+      "id": "change2025",
+      "dataset": "hist",
+      "field": "year",
+      "at": 2025,
+      "doc": "paper",
+      "anchor": "登记规则在",
+      "handling": "unaddressed"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "count",
+      "op": "count",
+      "sample": "scored",
+      "unit": "count",
+      "expected": 2
+    },
+    {
+      "id": "score",
+      "op": "mean",
+      "sample": "scored",
+      "field": "score",
+      "unit": "points",
+      "expected": 50
+    },
+    {
+      "id": "equal",
+      "op": "ratio",
+      "sample": "u",
+      "field": "route",
+      "denom": "total",
+      "scale": 100,
+      "unit": "percent",
+      "expected": 94
+    },
+    {
+      "id": "volume",
+      "op": "ratio",
+      "sample": "u",
+      "field": "route",
+      "denom": "total",
+      "weight": "volume",
+      "scale": 100,
+      "unit": "percent",
+      "expected": 161
+    },
+    {
+      "id": "offset",
+      "op": "ratio",
+      "sample": "u",
+      "field": "packing",
+      "denom": "total",
+      "weight": "volume",
+      "scale": 100,
+      "unit": "percent",
+      "expected": -61
+    },
+    {
+      "id": "net",
+      "op": "ratio",
+      "sample": "u",
+      "field": "total",
+      "denom": "total",
+      "weight": "volume",
+      "scale": 100,
+      "unit": "percent",
+      "expected": 100
+    },
+    {
+      "id": "price",
+      "op": "mean",
+      "sample": "u",
+      "field": "price",
+      "unit": "yuan",
+      "expected": 20
+    },
+    {
+      "id": "weighted",
+      "op": "mean",
+      "sample": "u",
+      "field": "price",
+      "weight": "volume",
+      "unit": "yuan",
+      "expected": 25
+    },
+    {
+      "id": "west",
+      "op": "contribution",
+      "sample": "u",
+      "field": "price",
+      "weight": "volume",
+      "where": {
+        "area": "west"
+      },
+      "unit": "yuan",
+      "expected": 11.25
+    },
+    {
+      "id": "east",
+      "op": "contribution",
+      "sample": "u",
+      "field": "price",
+      "weight": "volume",
+      "where": {
+        "area": "east"
+      },
+      "unit": "yuan",
+      "expected": 13.75
+    },
+    {
+      "id": "areas",
+      "op": "group_mean",
+      "sample": "u",
+      "field": "price",
+      "group": "area",
+      "unit": "yuan",
+      "expected": 23.33,
+      "digits": 2
+    },
+    {
+      "id": "r24",
+      "op": "ratio",
+      "sample": "h24",
+      "field": "timely",
+      "denom": "deliveries",
+      "unit": "fraction",
+      "expected": 0.6
+    },
+    {
+      "id": "r25",
+      "op": "ratio",
+      "sample": "h25",
+      "field": "timely",
+      "denom": "deliveries",
+      "unit": "fraction",
+      "expected": 0.8
+    }
+  ],
+  "identities": [
+    {
+      "id": "decomposition",
+      "total": "net",
+      "parts": [
+        "volume",
+        "equal"
+      ]
+    },
+    {
+      "id": "mean",
+      "total": "weighted",
+      "parts": [
+        "west",
+        "east"
+      ]
+    }
+  ],
+  "models": [
+    {
+      "id": "distance",
+      "sample": "panel_all",
+      "y": "minutes",
+      "x": [
+        "km",
+        "grade"
+      ],
+      "term": "km",
+      "vce": "cluster",
+      "cluster": "site",
+      "fe": [
+        "wave"
+      ],
+      "report": "estimates.csv",
+      "digits": 8
+    },
+    {
+      "id": "service",
+      "sample": "panel_all",
+      "y": "minutes",
+      "x": [
+        "km",
+        "grade"
+      ],
+      "term": "grade",
+      "vce": "cluster",
+      "cluster": "site",
+      "fe": [
+        "wave"
+      ],
+      "report": "estimates.csv",
+      "digits": 8
+    }
+  ],
+  "families": [
+    {
+      "id": "main",
+      "members": [
+        "distance",
+        "service"
+      ],
+      "method": "holm"
+    }
+  ],
+  "bindings": [
+    {
+      "id": "observed",
+      "anchor": "有评分的网点为",
+      "metric": "count",
+      "suffix": "家",
+      "doc": "paper"
+    },
+    {
+      "id": "score",
+      "anchor": "观测均值为",
+      "metric": "score",
+      "suffix": "分",
+      "doc": "paper"
+    },
+    {
+      "id": "base",
+      "anchor": "等权路径分项比为",
+      "metric": "equal",
+      "suffix": "%",
+      "doc": "paper"
+    },
+    {
+      "id": "weight",
+      "anchor": "件数加权分项比为",
+      "metric": "volume",
+      "suffix": "%",
+      "doc": "paper"
+    },
+    {
+      "id": "legend",
+      "anchor": "按件数",
+      "metric": "volume",
+      "suffix": "%",
+      "doc": "figure"
+    },
+    {
+      "id": "left",
+      "anchor": "网点等权",
+      "metric": "equal",
+      "suffix": "%",
+      "doc": "figure"
+    },
+    {
+      "id": "word",
+      "anchor": "等权路径分项比为",
+      "metric": "equal",
+      "suffix": "%",
+      "doc": "word"
+    },
+    {
+      "id": "table6",
+      "anchor": "四店原均价为",
+      "metric": "price",
+      "suffix": "元",
+      "doc": "paper",
+      "as": "contribution"
+    },
+    {
+      "id": "regions",
+      "anchor": "再对两区等权，结果为",
+      "metric": "areas",
+      "suffix": "元",
+      "doc": "paper",
+      "digits": 2
+    },
+    {
+      "id": "km",
+      "doc": "paper",
+      "anchor": "距离系数为",
+      "model": "distance",
+      "column": "coef",
+      "digits": 3
+    },
+    {
+      "id": "wordObserved",
+      "doc": "word",
+      "cell": "T2R2C3",
+      "metric": "count",
+      "digits": 0
+    },
+    {
+      "id": "wordBeta",
+      "doc": "word",
+      "cell": "T3R2C2",
+      "model": "distance",
+      "column": "coef",
+      "digits": 3
+    },
+    {
+      "id": "wordSe",
+      "doc": "word",
+      "cell": "T3R2C3",
+      "model": "distance",
+      "column": "se",
+      "digits": 3
+    },
+    {
+      "id": "wordN",
+      "doc": "word",
+      "cell": "T3R2C4",
+      "model": "distance",
+      "column": "n",
+      "digits": 0
+    },
+    {
+      "id": "wordRaw",
+      "doc": "word",
+      "cell": "T6R2C2",
+      "metric": "price",
+      "suffix": "元",
+      "digits": 0
+    },
+    {
+      "id": "wordComponent",
+      "doc": "word",
+      "cell": "T6R2C4",
+      "metric": "west",
+      "suffix": "元",
+      "digits": 2
+    },
+    {
+      "id": "sourceExact",
+      "doc": "archive",
+      "page": 2,
+      "anchor": "期登记值",
+      "value": 18.446,
+      "digits": 3,
+      "suffix": "元"
+    },
+    {
+      "id": "sourcePrinted",
+      "doc": "archive",
+      "page": 3,
+      "anchor": "期刊载值",
+      "value": 18.45,
+      "digits": 2,
+      "suffix": "元"
+    },
+    {
+      "id": "paperPrinted",
+      "doc": "paper",
+      "anchor": "归档价",
+      "value": 18.45,
+      "digits": 2,
+      "suffix": "元"
+    }
+  ],
+  "citations": [
+    {
+      "id": "archive",
+      "doc": "paper",
+      "anchor": "[甲]",
+      "receipt": "archive.receipt.json",
+      "author": "模拟资料室",
+      "title": "配送归档附表（合成）",
+      "year": "2025"
+    },
+    {
+      "id": "metadata",
+      "doc": "paper",
+      "anchor": "[乙]",
+      "receipt": "metadata.receipt.json",
+      "author": "World Bank, IFC, MIGA",
+      "year": "2016",
+      "title": "World Bank Group Climate Change Action Plan 2016-2020",
+      "doi": "INVALID/FORMAT"
+    },
+    {
+      "id": "asa",
+      "doc": "paper",
+      "anchor": "[丙]",
+      "author": "American Statistical Association",
+      "year": "2016",
+      "title": "American Statistical Association Releases Statement on Statistical Significance and P-Values"
+    }
+  ],
+  "claims": [
+    {
+      "id": "origin",
+      "doc": "paper",
+      "anchor": "归档价",
+      "citation": "archive",
+      "source_doc": "archive",
+      "page": 2,
+      "table": "附表 A6",
+      "note": "编印方未独立估计",
+      "kind": "independent"
+    },
+    {
+      "id": "route",
+      "doc": "paper",
+      "anchor": "分项占比",
+      "metric": "volume",
+      "kind": "causal",
+      "design": "descriptive"
+    },
+    {
+      "id": "public",
+      "doc": "paper",
+      "anchor": "[乙]",
+      "citation": "metadata",
+      "kind": "bibliographic"
+    },
+    {
+      "id": "predict",
+      "doc": "paper",
+      "anchor": "两次读数",
+      "kind": "forecast",
+      "same_series": true,
+      "original": 18.446,
+      "printed": 18.45,
+      "decimals": 2
+    },
+    {
+      "id": "direction",
+      "doc": "paper",
+      "anchor": "缺失记录会",
+      "kind": "bias_up",
+      "bound": "scoreRange"
+    },
+    {
+      "id": "equality",
+      "doc": "paper",
+      "anchor": "服务等级没有",
+      "kind": "no_difference",
+      "model": "service"
+    },
+    {
+      "id": "index",
+      "doc": "paper",
+      "anchor": "书目乙能",
+      "kind": "fact",
+      "citation": "metadata"
+    }
+  ]
+}
