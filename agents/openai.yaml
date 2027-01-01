@@ -1,0 +1,4 @@
+interface:
+  display_name: "实证研究审计"
+  short_description: "上传论文与数据即可复核版本、样本、估计和引文，自动整理分级审稿意见。"
+  default_prompt: "请用 $audit-empirical-research 只读审阅本次上传的论文与数据，自行核对关键数字并给出分级修复清单。"
